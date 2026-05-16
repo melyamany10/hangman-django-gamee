@@ -13,12 +13,15 @@ environ.Env.read_env(BASE_DIR / ".env")
 
 SECRET_KEY = env(
     "SECRET_KEY",
-    default="django-insecure-change-me-in-production",
+    default="django-insecure-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
 )
 
 DEBUG = env.bool("DEBUG", default=True)
 
-ALLOWED_HOSTS = env.list("ALLOWED_HOSTS", default=["localhost", "127.0.0.1", ".railway.app"])
+ALLOWED_HOSTS = env.list(
+    "ALLOWED_HOSTS",
+    default=["hangman-django-game.up.railway.app"],
+)
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -79,7 +82,7 @@ else:
             "PORT": env("POSTGRES_PORT", default="5432"),
             "CONN_MAX_AGE": env.int("CONN_MAX_AGE", default=600),
             "OPTIONS": {
-                "sslmode": env("POSTGRES_SSLMODE", default="prefer"),
+                "sslmode": env("POSTGRES_SSLMODE", default="require"),
             },
         }
     }
@@ -104,7 +107,10 @@ SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 SECURE_SSL_REDIRECT = env.bool("SECURE_SSL_REDIRECT", default=not DEBUG)
 SESSION_COOKIE_SECURE = env.bool("SESSION_COOKIE_SECURE", default=not DEBUG)
 CSRF_COOKIE_SECURE = env.bool("CSRF_COOKIE_SECURE", default=not DEBUG)
-CSRF_TRUSTED_ORIGINS = env.list("CSRF_TRUSTED_ORIGINS", default=[])
+CSRF_TRUSTED_ORIGINS = env.list(
+    "CSRF_TRUSTED_ORIGINS",
+    default=["https://hangman-django-game.up.railway.app"],
+)
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 

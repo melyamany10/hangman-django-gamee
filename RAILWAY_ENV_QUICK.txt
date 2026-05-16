@@ -1,0 +1,33 @@
+QUICK COPY-PASTE FOR RAILWAY VARIABLES
+=========================================
+
+Set these in your Railway Project → Variables tab:
+
+SECRET_KEY=django-insecure-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+DEBUG=False
+ALLOWED_HOSTS=your-app-name.up.railway.app
+POSTGRES_SSLMODE=require
+SECURE_SSL_REDIRECT=True
+SESSION_COOKIE_SECURE=True
+CSRF_COOKIE_SECURE=True
+CSRF_TRUSTED_ORIGINS=https://your-app-name.up.railway.app
+
+IMPORTANT NOTES:
+================
+
+1. Replace "your-app-name" with your actual Railway app name (e.g., "hangman-game.up.railway.app")
+
+2. Generate a SECURE SECRET_KEY (don't use the default):
+   Run this locally:
+   python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
+   Then paste the output as the SECRET_KEY value
+
+3. DATABASE_URL is AUTO-PROVIDED by Railway (don't set it)
+
+4. After setting variables:
+   - Push a commit or redeploy
+   - Railway runs migrations automatically
+   - Visit https://your-app-name.up.railway.app/
+
+5. To create a superuser on Railway, use the Railway shell:
+   python manage.py createsuperuser
