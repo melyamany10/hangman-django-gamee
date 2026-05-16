@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Login | Hangman Hero{% endblock %}
+{% block content %}
+<div class="mx-auto grid max-w-5xl gap-8 lg:grid-cols-2 lg:items-center">
+  <div class="space-y-6">
+    <p class="inline-flex rounded-full border border-cyan-400/30 bg-cyan-400/10 px-4 py-1 text-sm text-cyan-200">Zero to Hero Hangman</p>
+    <h1 class="text-4xl font-black tracking-tight text-white sm:text-6xl">Play Hangman with a polished deployment-ready stack.</h1>
+    <p class="max-w-xl text-lg leading-8 text-slate-300">Sign in with email, choose a category, and keep the game state in the database so every session is trackable and production-friendly.</p>
+  </div>
+  <div class="rounded-3xl border border-white/10 bg-slate-900/70 p-8 shadow-glow backdrop-blur-xl">
+    <h2 class="mb-6 text-2xl font-semibold text-white">Login</h2>
+    <form method="post" class="space-y-5">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      <div>
+        <label class="mb-2 block text-sm text-slate-300" for="{{ form.username.id_for_label }}">Email address</label>
+        {{ form.username }}
+        {% if form.username.errors %}<p class="mt-2 text-sm text-rose-300">{{ form.username.errors|striptags }}</p>{% endif %}
+      </div>
+      <div>
+        <label class="mb-2 block text-sm text-slate-300" for="{{ form.password.id_for_label }}">Password</label>
+        {{ form.password }}
+        {% if form.password.errors %}<p class="mt-2 text-sm text-rose-300">{{ form.password.errors|striptags }}</p>{% endif %}
+      </div>
+      <button type="submit" class="w-full rounded-2xl bg-cyan-400 px-5 py-3 font-semibold text-slate-950 transition hover:bg-cyan-300">Enter Game</button>
+    </form>
+    <p class="mt-6 text-sm text-slate-400">No account yet? <a href="{% url 'accounts:signup' %}" class="text-cyan-300 hover:text-cyan-200">Create one here</a>.</p>
+  </div>
+</div>
+<style>
+  input[type="email"], input[type="password"], input[type="text"], select {
+    width: 100%;
+    border-radius: 1rem;
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    background: rgba(15, 23, 42, 0.8);
+    padding: 0.9rem 1rem;
+    color: white;
+    outline: none;
+  }
+  input:focus {
+    border-color: rgba(103, 232, 249, 0.7);
+    box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.15);
+  }
+</style>
+{% endblock %}

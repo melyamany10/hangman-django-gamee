@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Result | Hangman Hero{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-4xl rounded-3xl border border-white/10 bg-slate-900/70 p-10 text-center shadow-glow backdrop-blur-xl">
+  <p class="text-sm uppercase tracking-[0.3em] {% if game_session.won %}text-emerald-300{% else %}text-rose-300{% endif %}">{% if game_session.won %}Victory{% else %}Defeat{% endif %}</p>
+  <h1 class="mt-3 text-5xl font-black text-white">{% if game_session.won %}You solved it{% else %}The word escaped{% endif %}</h1>
+  <p class="mt-4 text-lg text-slate-300">The word was <span class="font-semibold text-white">{{ game_session.word.word_text }}</span> in the {{ category.name }} category.</p>
+  <div class="mt-8 rounded-3xl border border-white/10 bg-white/5 px-6 py-8 text-3xl font-black tracking-[0.35em] text-white">{{ masked_word }}</div>
+  <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+    <a href="{% url 'game:dashboard' %}" class="rounded-2xl bg-cyan-400 px-6 py-3 font-semibold text-slate-950 transition hover:bg-cyan-300">Back to dashboard</a>
+    <a href="{% url 'game:start_game' category.id %}" class="rounded-2xl border border-white/10 px-6 py-3 font-semibold text-white transition hover:bg-white/10">Play this category again</a>
+  </div>
+</div>
+{% endblock %}

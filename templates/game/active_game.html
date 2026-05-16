@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Play Hangman | Hangman Hero{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-6xl rounded-3xl border border-white/10 bg-slate-900/70 p-8 shadow-glow backdrop-blur-xl">
+  <div class="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
+    <div class="flex-1 space-y-6">
+      <div>
+        <p class="text-sm uppercase tracking-[0.3em] text-cyan-300">Category</p>
+        <h1 class="mt-2 text-4xl font-black text-white">{{ game_session.word.category.name }}</h1>
+      </div>
+      <div class="rounded-3xl border border-white/10 bg-white/5 px-6 py-8 text-center">
+        <p class="text-sm uppercase tracking-[0.3em] text-slate-400">Masked word</p>
+        <div class="mt-5 break-words text-3xl font-black tracking-[0.35em] text-white sm:text-5xl">{{ masked_word }}</div>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+          <p class="text-sm text-slate-400">Remaining attempts</p>
+          <p class="mt-2 text-4xl font-black text-amber-300">{{ attempts_left }}</p>
+        </div>
+        <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+          <p class="text-sm text-slate-400">Guessed letters</p>
+          <p class="mt-2 text-lg font-semibold text-white">{{ game_session.guessed_letters|join:", "|default:"None yet" }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="w-full max-w-xl rounded-3xl border border-white/10 bg-white/5 p-6">
+      <div class="mb-6 flex items-center justify-between">
+        <h2 class="text-xl font-semibold text-white">Pick a letter</h2>
+        <span class="text-sm text-slate-400">{{ available_letters|length }} left</span>
+      </div>
+      <div class="grid grid-cols-6 gap-3 sm:grid-cols-8">
+        {% for letter in available_letters %}
+          <form method="post" action="{% url 'game:guess_letter' game_session.id %}">
+            {% csrf_token %}
+            <input type="hidden" name="letter" value="{{ letter }}">
+            <button type="submit" class="flex h-12 w-full items-center justify-center rounded-xl border border-white/10 bg-slate-800/80 text-sm font-bold text-white transition hover:border-cyan-400/50 hover:bg-cyan-400/15">{{ letter }}</button>
+          </form>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  <div class="mt-8 rounded-3xl border border-white/10 bg-slate-950/40 p-5 text-sm text-slate-400">
+    Click a letter to submit a guess. Correct letters stay revealed; wrong guesses reduce attempts.
+  </div>
+</div>
+{% endblock %}
